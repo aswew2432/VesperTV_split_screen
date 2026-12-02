@@ -66,6 +66,11 @@ dependencies:
   media_kit_libs_ios_video: ^1.1.4
   # Linux desktop: media_kit links the system libmpv (libmpv-dev to build).
   media_kit_libs_linux: ^1.2.1
+  # Android libmpv for media_kit: the dual-source / Timeshift player screen
+  # (lib/screens/dual_source_player_screen.dart) plays the channel's video on
+  # mpv so it can add a separate audio source and an external SRT at once, and
+  # nudge audio-delay to sync the two streams.
+  media_kit_libs_android_video: ^1.0.4
   # Used directly (not just transitively through video_player_hdr) by
   # multiview_screen.dart, to reach our vendored video_player_android's
   # setAudioTrackTypeDisabled — see third_party/video_player_android's own

@@ -24,6 +24,7 @@ import '../models/m3u_group.dart';
 import '../models/xtream_series.dart';
 import '../services/app_preferences.dart';
 import '../services/back_press_swallow.dart';
+import '../services/dual_source_launch.dart';
 import '../services/perf_diagnostics.dart';
 import '../services/startup_quiet.dart';
 import '../services/app_exit.dart';
@@ -1499,6 +1500,10 @@ class _TvHomeScreenState extends State<TvHomeScreen>
                 : tr('Add to Favourites')),
           ),
           TvDialogOption(
+            onPressed: () => Navigator.of(context).pop('dual'),
+            child: Text(tr('Open with dual source / Timeshift')),
+          ),
+          TvDialogOption(
             onPressed: () => Navigator.of(context).pop('select'),
             child: Text(tr('Select…')),
           ),
@@ -1591,6 +1596,9 @@ class _TvHomeScreenState extends State<TvHomeScreen>
 
     if (!mounted) return;
     switch (choice) {
+      case 'dual':
+        await openDualSourcePlayer(context, channel);
+        break;
       case 'sortFavorites':
         await _sortFavoriteChannels(menuViewer);
       case 'settings':
